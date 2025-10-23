@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las 8 Propiedades de los Seres Vivos - App Interactiva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Cargando...</h2>
+            <p>Preparando tu experiencia de aprendizaje</p>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="logo">
+                        <i class="bi bi-dna"></i>
+                        <span>Propiedades de los Seres Vivos</span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <button class="btn btn-custom me-2" onclick="showMenu()">
+                        <i class="bi bi-house"></i> Menú Principal
+                    </button>
+                    <button class="btn btn-secondary-custom" onclick="showQuiz()">
+                        <i class="bi bi-question-circle"></i> Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Principal -->
+    <div class="main-container active" id="menuContainer">
+        <div class="container">
+            <h1 class="text-center text-white mb-4">Explora las 8 Propiedades de los Seres Vivos</h1>
+            <div class="menu-grid">
+                <div class="property-card" onclick="showProperty('organizacion')">
+                    <div class="property-icon">
+                        <i class="bi bi-layers"></i>
+                    </div>
+                    <h3>1. Organización</h3>
+                    <p>Los seres vivos están organizados en niveles jerárquicos desde átomos hasta biosfera.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('metabolismo')">
+                    <div class="property-icon">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+                    <h3>2. Metabolismo</h3>
+                    <p>Conjunto de reacciones químicas que permiten obtener energía y materia.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('homeostasis')">
+                    <div class="property-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h3>3. Homeostasis</h3>
+                    <p>Mantenimiento del equilibrio interno del organismo.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('crecimiento')">
+                    <div class="property-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h3>4. Crecimiento</h3>
+                    <p>Aumento en tamaño y número de células del organismo.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('desarrollo')">
+                    <div class="property-icon">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                    <h3>5. Desarrollo</h3>
+                    <p>Cambios que ocurren durante el ciclo de vida.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('reproduccion')">
+                    <div class="property-icon">
+                        <i class="bi bi-heart"></i>
+                    </div>
+                    <h3>6. Reproducción</h3>
+                    <p>Capacidad de generar descendientes y perpetuar la especie.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('irritabilidad')">
+                    <div class="property-icon">
+                        <i class="bi bi-bell"></i>
+                    </div>
+                    <h3>7. Irritabilidad</h3>
+                    <p>Respuesta a estímulos del ambiente interno y externo.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+
+                <div class="property-card" onclick="showProperty('adaptacion')">
+                    <div class="property-icon">
+                        <i class="bi bi-evolution"></i>
+                    </div>
+                    <h3>8. Adaptación</h3>
+                    <p>Cambios que permiten sobrevivir y reproducirse en el ambiente.</p>
+                    <span class="badge-custom">10 actividades</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Container de Propiedades y Actividades -->
+    <div class="main-container" id="propertyContainer">
+        <div class="activities-container">
+            <div class="text-center mb-4">
+                <h2 id="propertyTitle" class="text-white"></h2>
+                <p id="propertyDescription" class="text-white-50"></p>
+            </div>
+
+            <!-- Tabs de Actividades -->
+            <div class="tab-nav" id="tabNav">
+                <!-- Tabs se generarán dinámicamente -->
+            </div>
+
+            <!-- Contenido de Actividades -->
+            <div id="activitiesContent">
+                <!-- Actividades se generarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="main-container" id="quizContainer">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <h2>Quiz de Evaluación</h2>
+                <p>Responde las 20 preguntas sobre las propiedades de los seres vivos</p>
+                <div class="timer">
+                    <i class="bi bi-clock"></i>
+                    <span id="timerDisplay">00:00</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="score-display">
+                    <i class="bi bi-trophy"></i>
+                    Puntuación: <span id="scoreDisplay">0</span>/20
+                </div>
+            </div>
+
+            <div id="quizContent">
+                <!-- Preguntas del quiz se generarán dinámicamente -->
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-custom" onclick="nextQuestion()" id="nextBtn" style="display: none;">
+                    Siguiente <i class="bi bi-arrow-right"></i>
+                </button>
+                <button class="btn btn-success-custom" onclick="finishQuiz()" id="finishBtn" style="display: none;">
+                    Finalizar Quiz <i class="bi bi-check-circle"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Resultados -->
+    <div class="modal-custom" id="resultsModal">
+        <div class="modal-content-custom">
+            <h2 class="mb-4">¡Quiz Completado!</h2>
+            <div class="score-display mb-3">
+                <i class="bi bi-trophy"></i>
+                Tu Puntuación: <span id="finalScore">0</span>/20
+            </div>
+            <p id="resultMessage" class="mb-4"></p>
+            <div class="d-flex gap-2 justify-content-center">
+                <button class="btn btn-custom" onclick="restartQuiz()">
+                    <i class="bi bi-arrow-clockwise"></i> Repetir Quiz
+                </button>
+                <button class="btn btn-secondary-custom" onclick="showMenu()">
+                    <i class="bi bi-house"></i> Menú Principal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
